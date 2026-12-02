@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMORYX STUDIO | 2월 출시 콘텐츠 스케줄 & 자동 생성기</title>
+  <!-- Tailwind CSS 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter 및 Noto Sans KR 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              ivory: '#FAF8F5',
+              paper: '#FFFFFF',
+              sand: '#F2EDE4',
+              ink: '#1E2421',
+              muted: '#5F6963',
+              sage: '#4A6B5D',
+              sageLight: '#E8EFEA',
+              terracotta: '#B56B45',
+              terracottaLight: '#F9ECE6',
+              line: '#E6E1D8',
+            },
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(30, 36, 33, 0.05)',
+            card: '0 2px 12px rgba(30, 36, 33, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E2421;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* 부드러운 스크롤 및 커스텀 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8D1C5;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8B0A2;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-studio-sageLight selection:text-studio-sage">
+  <!-- 상단 네비게이션 및 스튜디오 헤더 -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-studio-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-studio-sage text-white flex items-center justify-center font-semibold tracking-wider text-sm shadow-sm">
+          AX
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-studio-ink">
+              2월 출시 콘텐츠 운영 플래너
+            </h1>
+            <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-studio-sageLight text-studio-sage">
+              화요일 피드 · 금요일 릴스
+            </span>
+          </div>
+          <p class="text-xs text-studio-muted mt-0.5">
+            #AMORYXSTUDIO · #포천공방 · 제로웨이스트 주 2회 업로드 자동화 워크스페이스
+          </p>
+        </div>
+      </div>
+
+      <!-- 상단 빠른 액션 및 진행률 요약 -->
+      <div class="flex items-center justify-between sm:justify-end gap-3">
+        <div class="text-right hidden md:block">
+          <span class="text-xs text-studio-muted block">전체 업로드 진행률</span>
+          <span id="headerProgressText" class="text-sm font-semibold text-studio-sage">0 / 0 완료 (0%)</span>
+        </div>
+        <button
+          type="button"
+          id="openAddSlotBtn"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-studio-sage hover:bg-[#3C584C] active:scale-[0.99] text-white text-sm font-medium transition shadow-sm cursor-pointer"
+        >
+          <span>+ 새 슬롯 추가</span>
+        </button>
+        <button
+          type="button"
+          id="resetDemoDataBtn"
+          title="초기 샘플 데이터로 되돌리기"
+          class="px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory hover:bg-studio-sand text-studio-muted text-xs font-medium transition cursor-pointer"
+        >
+          초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- 운영 요약 대시보드 스트립 -->
+    <section aria-label="운영 요약 현황" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-4 border border-studio-line shadow-card">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-studio-muted">1차 업로드 (매주 화요일)</span>
+          <span class="text-xs px-2 py-0.5 rounded-lg bg-studio-sageLight text-studio-sage font-medium">사진 4장 피드</span>
+        </div>
+        <p class="text-base font-bold text-studio-ink mt-2">디테일 · 성분 · 제로웨이스트</p>
+        <p class="text-xs text-studio-muted mt-1">정보 전달 및 저장(Save) 유도</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-studio-line shadow-card">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-studio-muted">2차 업로드 (매주 금요일)</span>
+          <span class="text-xs px-2 py-0.5 rounded-lg bg-studio-terracottaLight text-studio-terracotta font-medium">15초 릴스</span>
+        </div>
+        <p class="text-base font-bold text-studio-ink mt-2">향 · 무드 · 사용감 영상</p>
+        <p class="text-xs text-studio-muted mt-1">신규 도달 및 공유(Share) 유도</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-studio-line shadow-card">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-studio-muted">등록된 콘텐츠 슬롯</span>
+          <span id="totalSlotsBadge" class="text-xs font-semibold text-studio-ink">0건</span>
+        </div>
+        <div class="mt-2 flex items-baseline gap-2">
+          <span id="completedSlotsCount" class="text-2xl font-bold text-studio-sage">0</span>
+          <span class="text-xs text-studio-muted">건 업로드 완료</span>
+        </div>
+        <div class="w-full h-2 bg-studio-sand rounded-full overflow-hidden mt-2.5">
+          <div id="overallProgressBar" class="h-full bg-studio-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 border border-studio-line shadow-card">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-studio-muted">제작 효율 팁</span>
+          <span class="text-xs px-2 py-0.5 rounded-lg bg-studio-sand text-studio-ink font-medium">일괄 제작</span>
+        </div>
+        <p class="text-sm font-semibold text-studio-ink mt-2">화·금 소재 한 묶음 촬영</p>
+        <p class="text-xs text-studio-muted mt-1">자연광·제로웨이스트 톤 통일</p>
+      </div>
+    </section>
+
+    <!-- 주요 워크스페이스 탭 네비게이션 -->
+    <div class="flex flex-wrap items-center gap-2 border-b border-studio-line pb-3">
+      <button
+        type="button"
+        data-tab="schedule"
+        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-studio-ink text-white shadow-sm"
+      >
+        📅 주 2회 스케줄 플래너
+      </button>
+      <button
+        type="button"
+        data-tab="generator"
+        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-studio-ink border border-studio-line hover:bg-studio-sand"
+      >
+        ✨ 피드 & 릴스 자동 생성기
+      </button>
+      <button
+        type="button"
+        data-tab="guide"
+        class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-studio-ink border border-studio-line hover:bg-studio-sand"
+      >
+        💡 포맷 가이드 & 2월 체크포인트
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 주 2회 업로드 스케줄 & 주차별 플래너               -->
+    <!-- ========================================================= -->
+    <section id="tab-schedule" class="tab-panel space-y-5">
+      <!-- 필터 및 검색 컨트롤 바 -->
+      <div class="bg-white rounded-2xl p-4 border border-studio-line shadow-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-studio-muted mr-1">포맷:</span>
+          <button type="button" data-filter-type="ALL" class="filter-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-sage text-white cursor-pointer">
+            전체
+          </button>
+          <button type="button" data-filter-type="FEED" class="filter-type-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer">
+            화요일 피드 (사진 4장)
+          </button>
+          <button type="button" data-filter-type="REELS" class="filter-type-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer">
+            금요일 릴스 (15초)
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-studio-muted mr-1">상태:</span>
+          <button type="button" data-filter-status="ALL" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-ink text-white cursor-pointer">
+            전체 상태
+          </button>
+          <button type="button" data-filter-status="기획" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer">
+            기획
+          </button>
+          <button type="button" data-filter-status="촬영" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer">
+            촬영
+          </button>
+          <button type="button" data-filter-status="편집" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer">
+            편집
+          </button>
+          <button type="button" data-filter-status="업로드 완료" class="filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer">
+            업로드 완료
+          </button>
+        </div>
+
+        <div class="w-full lg:w-64">
+          <input
+            type="text"
+            id="scheduleSearchInput"
+            placeholder="주제, 제품명, 태그 검색..."
+            class="w-full px-3.5 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm text-studio-ink placeholder:text-studio-muted focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+          />
+        </div>
+      </div>
+
+      <!-- 주차별 스케줄 카드 렌더링 영역 -->
+      <div id="scheduleContainer" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 피드 & 릴스 콘텐츠 자동 생성기                       -->
+    <!-- ========================================================= -->
+    <section id="tab-generator" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- 입력 폼 패널 (좌측 5컬럼) -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 sm:p-6 border border-studio-line shadow-card space-y-4">
+          <div class="border-b border-studio-line pb-3">
+            <h2 class="text-base font-bold text-studio-ink">콘텐츠 소재 입력</h2>
+            <p class="text-xs text-studio-muted mt-0.5">
+              2월 출시 제품이나 테마 정보를 입력하면 피드 4장 구성·원고, 15초 릴스 콘티, 해시태그를 자동 생성합니다.
+            </p>
+          </div>
+
+          <form id="generatorForm" class="space-y-4">
+            <div>
+              <label for="genProductName" class="block text-xs font-semibold text-studio-ink mb-1.5">
+                제품명 / 콘텐츠 주제 *
+              </label>
+              <input
+                type="text"
+                id="genProductName"
+                required
+                placeholder="예: 히노끼 & 시트러스 수제비누 / 2월 신제품 룸스프레이"
+                value="포천 히노끼 & 화이트티 제로웨이스트 솝"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-studio-line bg-studio-ivory text-sm focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+              />
+            </div>
+
+            <div>
+              <label for="genIngredients" class="block text-xs font-semibold text-studio-ink mb-1.5">
+                핵심 향 · 성분 · 특징
+              </label>
+              <input
+                type="text"
+                id="genIngredients"
+                placeholder="예: 유기농 시어버터, 천연 에센셜오일, 콜드프로세스 저온숙성"
+                value="유기농 시어버터, 포천 편백·화이트티 블렌딩, 6주 저온숙성, 풍성한 미세 거품"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-studio-line bg-studio-ivory text-sm focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="genTarget" class="block text-xs font-semibold text-studio-ink mb-1.5">
+                  타겟 / 상황
+                </label>
+                <input
+                  type="text"
+                  id="genTarget"
+                  placeholder="예: 집들이 선물, 홈케어, 입문용"
+                  value="새봄 집들이 선물 · 나만의 홈스파 루틴"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-studio-line bg-studio-ivory text-sm focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+                />
+              </div>
+
+              <div>
+                <label for="genKeywords" class="block text-xs font-semibold text-studio-ink mb-1.5">
+                  추가 태그 키워드 (쉼표 구분)
+                </label>
+                <input
+                  type="text"
+                  id="genKeywords"
+                  placeholder="예: 집들이선물, 향기테라피, 비건비누"
+                  value="집들이선물, 홈스파, 편백향, 비건비누"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-studio-line bg-studio-ivory text-sm focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="genLaunchPoint" class="block text-xs font-semibold text-studio-ink mb-1.5">
+                2월 출시 포인트
+              </label>
+              <input
+                type="text"
+                id="genLaunchPoint"
+                placeholder="예: 2월 첫째 주 한정 에디션, 재생 펄프 패키지 적용"
+                value="2월 신제품 라인업 첫 공개 · 무표백 재생지 & 식물성 잉크 제로웨이스트 패키지"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-studio-line bg-studio-ivory text-sm focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+              />
+            </div>
+
+            <div>
+              <label for="genTone" class="block text-xs font-semibold text-studio-ink mb-1.5">
+                톤앤매너 프리셋
+              </label>
+              <select
+                id="genTone"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-studio-line bg-studio-ivory text-sm focus:outline-none focus:ring-2 focus:ring-studio-sage/40"
+              >
+                <option value="bright-zerowaste" selected>밝은 화이트·자연광 감성 + 제로웨이스트 무드</option>
+                <option value="warm-atelier">따뜻한 원목·공방 수작업 무드 + 차분한 스토리</option>
+                <option value="fresh-botanical">맑고 청량한 보태니컬 무드 + 산뜻한 데일리 루틴</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl bg-studio-sage hover:bg-[#3C584C] active:scale-[0.99] text-white font-semibold text-sm transition shadow-sm cursor-pointer"
+            >
+              ✨ 피드(4컷) + 릴스(15초) + 태그 생성하기
+            </button>
+          </form>
+        </div>
+
+        <!-- 생성 결과 출력 패널 (우측 7컬럼) -->
+        <div id="generatorOutput" class="lg:col-span-7 space-y-5">
+          <!-- 동적으로 채워집니다 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: 포맷별 구성 가이드 & 2월 출시 전 체크포인트         -->
+    <!-- ========================================================= -->
+    <section id="tab-guide" class="tab-panel hidden space-y-6">
+      <!-- 2월 출시 전 운영 체크포인트 (인터랙티브 체크리스트) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-studio-line shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-studio-line pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-studio-ink">💡 2월 출시 전 핵심 체크포인트</h2>
+            <p class="text-xs text-studio-muted mt-0.5">
+              공방 작업과 콘텐츠 제작을 함께 이어가기 위한 운영 원칙 체크리스트입니다.
+            </p>
+          </div>
+          <span id="checkpointCounter" class="text-xs font-semibold px-3 py-1 rounded-full bg-studio-sageLight text-studio-sage">
+            0 / 5 완료
+          </span>
+        </div>
+
+        <div id="checkpointList" class="mt-4 space-y-3"></div>
+      </div>
+
+      <!-- 포맷별 상세 가이드 2단 카드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 화요일 피드 가이드 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-studio-line shadow-card space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-studio-sageLight text-studio-sage">
+              매주 화요일 · 1차 업로드
+            </span>
+            <span class="text-xs text-studio-muted">정보 전달 & 저장 유도</span>
+          </div>
+          <h3 class="text-lg font-bold text-studio-ink">피드 (사진 4장 + 본문 + 해시태그)</h3>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">1번 컷 (대표 / 무드)</p>
+              <p class="text-xs text-studio-muted mt-0.5">밝고 깔끔한 자연광 톤의 메인 연출 컷</p>
+            </div>
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">2번 컷 (클로즈업 / 질감)</p>
+              <p class="text-xs text-studio-muted mt-0.5">향료·오브제·제형 등 디테일이 돋보이는 근접 컷</p>
+            </div>
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">3번 컷 (사용 / 공간 무드)</p>
+              <p class="text-xs text-studio-muted mt-0.5">실제 일상 속 활용 장면이나 공간 배치 컷</p>
+            </div>
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">4번 컷 (제로웨이스트 / 패키징)</p>
+              <p class="text-xs text-studio-muted mt-0.5">종이·친환경 포장 및 2월 출시 포인트가 담긴 컷</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-studio-line text-xs text-studio-muted space-y-1.5">
+            <p><strong class="text-studio-ink">본문 구조:</strong> 도입 한 줄 후킹 → 제품 특징 및 2월 출시 스토리 → 활용 팁/문의 안내</p>
+            <p><strong class="text-studio-ink">해시태그:</strong> #AMORYXSTUDIO, #포천공방, #제로웨이스트, #수제비누, #맞춤조향 + 상황·선물 키워드</p>
+          </div>
+        </div>
+
+        <!-- 금요일 릴스 가이드 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-studio-line shadow-card space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-studio-terracottaLight text-studio-terracotta">
+              매주 금요일 · 2차 업로드
+            </span>
+            <span class="text-xs text-studio-muted">신규 도달 & 공유 유도</span>
+          </div>
+          <h3 class="text-lg font-bold text-studio-ink">릴스 (15초 영상 + 본문 + 해시태그)</h3>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">0~3초 · 시선 고정 오프닝(훅)</p>
+              <p class="text-xs text-studio-muted mt-0.5">오일 드롭, 패키지 오픈, 공간 무드 전환 등 첫 장면 임팩트</p>
+            </div>
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">3~11초 · 핵심 과정 & 감성 컷</p>
+              <p class="text-xs text-studio-muted mt-0.5">제형·향·사용감 또는 제작·공간 무드 컷을 리듬감 있게 연결</p>
+            </div>
+            <div class="p-3 rounded-xl bg-studio-ivory border border-studio-line">
+              <p class="font-semibold text-studio-ink">11~15초 · 완성 컷 & 출시 여운</p>
+              <p class="text-xs text-studio-muted mt-0.5">완성된 컷과 브랜드·2월 출시 포인트 여운 남기기</p>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-studio-sand/70 text-xs text-studio-muted space-y-1.5">
+            <p class="font-semibold text-studio-ink">릴스 캡션 & 태그 원칙</p>
+            <p>피드보다 짧고 직관적인 문장과 핵심 해시태그 중심으로 구성해 빠른 시청 완주와 저장·공유를 유도합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 슬롯 추가 / 수정 모달 -->
+  <div
+    id="slotModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="slotModalTitle"
+  >
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-studio-line shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-studio-line pb-3">
+        <h3 id="slotModalTitle" class="text-lg font-bold text-studio-ink">콘텐츠 슬롯 추가</h3>
+        <button
+          type="button"
+          id="closeSlotModalBtn"
+          class="w-8 h-8 rounded-lg hover:bg-studio-sand text-studio-muted flex items-center justify-center cursor-pointer"
+          aria-label="닫기"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="slotForm" class="space-y-4">
+        <input type="hidden" id="slotIdInput" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="slotWeekInput" class="block text-xs font-semibold text-studio-ink mb-1">주차 구분</label>
+            <input
+              type="text"
+              id="slotWeekInput"
+              required
+              placeholder="예: 2월 1주차"
+              class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="slotDateInput" class="block text-xs font-semibold text-studio-ink mb-1">업로드 날짜</label>
+            <input
+              type="date"
+              id="slotDateInput"
+              required
+              class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="slotTypeInput" class="block text-xs font-semibold text-studio-ink mb-1">포맷 (화/금 루틴)</label>
+            <select
+              id="slotTypeInput"
+              class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+            >
+              <option value="FEED">화요일 피드 (사진 4장)</option>
+              <option value="REELS">금요일 릴스 (15초 영상)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="slotTitleInput" class="block text-xs font-semibold text-studio-ink mb-1">콘텐츠 제목 / 주제 *</label>
+            <input
+              type="text"
+              id="slotTitleInput"
+              required
+              placeholder="예: 2월 신제품 히노끼 솝 소개"
+              class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="slotStatusInput" class="block text-xs font-semibold text-studio-ink mb-1">진행 상태</label>
+            <select
+              id="slotStatusInput"
+              class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+            >
+              <option value="기획">기획</option>
+              <option value="촬영">촬영</option>
+              <option value="편집">편집</option>
+              <option value="업로드 완료">업로드 완료</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="slotVisualGuideInput" class="block text-xs font-semibold text-studio-ink mb-1">
+            사진 4장 구성 / 15초 릴스 콘티 요약
+          </label>
+          <textarea
+            id="slotVisualGuideInput"
+            rows="3"
+            placeholder="피드 4컷 구성 또는 0~3초 / 3~11초 / 11~15초 릴스 구성을 적어주세요."
+            class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="slotCaptionInput" class="block text-xs font-semibold text-studio-ink mb-1">본문 캡션 초안</label>
+          <textarea
+            id="slotCaptionInput"
+            rows="4"
+            placeholder="업로드용 본문 초안을 입력하세요."
+            class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="slotHashtagsInput" class="block text-xs font-semibold text-studio-ink mb-1">해시태그</label>
+          <input
+            type="text"
+            id="slotHashtagsInput"
+            placeholder="#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향"
+            class="w-full px-3 py-2 rounded-xl border border-studio-line bg-studio-ivory text-sm"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-studio-line">
+          <button
+            type="button"
+            id="cancelSlotModalBtn"
+            class="px-4 py-2 rounded-xl border border-studio-line bg-studio-ivory hover:bg-studio-sand text-sm font-medium text-studio-ink cursor-pointer"
+          >
+            취소
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl bg-studio-sage hover:bg-[#3C584C] text-white text-sm font-semibold cursor-pointer"
+          >
+            저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 배너 -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-3 rounded-xl bg-studio-ink text-white text-xs sm:text-sm font-medium shadow-lg transition-opacity"
+    role="status"
+    aria-live="polite"
+  >
+    <span id="toastMessage">복사되었습니다.</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 2월 신제품 출시 콘텐츠 운영 스케줄 & 자동 생성기 애플리케이션
+     * - 주 2회(화요일 피드: 사진 4장 + 본문 + 해시태그, 금요일 릴스: 15초 + 본문 + 해시태그)
+     * - localStorage 기반 영속성 관리, 필터링, CRUD, 자동 초안 생성 및 원클릭 복사
+     * =========================================================================
+     */
+
+    const STORAGE_KEY_SLOTS = 'amoryx_feb_launch_slots_v1';
+    const STORAGE_KEY_CHECKPOINTS = 'amoryx_feb_launch_checkpoints_v1';
+
+    // 기본 해시태그 세트 상수
+    const BASE_BRAND_TAGS = ['#AMORYXSTUDIO', '#포천공방'];
+    const CORE_VALUE_TAGS = ['#제로웨이스트', '#수제비누', '#맞춤조향'];
+
+    // 2월 출시 체크포인트 기본 항목
+    const DEFAULT_CHECKPOINTS = [
+      {
+        id: 'cp-1',
+        title: '화요일 피드 + 금요일 릴스 한 묶음 일괄 제작',
+        desc: '같은 제품·무드로 촬영 세팅을 한 번에 준비해 화요일 4컷 피드와 금요일 15초 릴스 소스를 동시에 확보합니다.',
+        done: false,
+      },
+      {
+        id: 'cp-2',
+        title: '밝은 화이트·자연광 톤앤매너 통일',
+        desc: '피드 1~4번 컷과 릴스 화면 색감을 밝고 정갈한 자연광 무드로 맞춰 브랜드 일관성을 유지합니다.',
+        done: false,
+      },
+      {
+        id: 'cp-3',
+        title: '제로웨이스트 & 친환경 패키징 스토리 강조',
+        desc: '종이·재생 소재 포장, 불필요한 플라스틱 축소 등 2월 출시의 친환경 가치를 자연스럽게 녹입니다.',
+        done: false,
+      },
+      {
+        id: 'cp-4',
+        title: '화요일(저장 유도) · 금요일(도달·공유 유도) 역할 분리',
+        desc: '화요일은 성분·제형·활용 팁 중심의 정보형 피드, 금요일은 향·무드·사용감 중심의 짧은 릴스로 운영합니다.',
+        done: false,
+      },
+      {
+        id: 'cp-5',
+        title: '2월 출시 일정 및 문의·주문 안내 문구 점검',
+        desc: '출시 오픈 시점, 맞춤조향/선물 문의 채널, 재고 안내 등 핵심 정보를 본문과 프로필 링크에 최신화합니다.',
+        done: false,
+      },
+    ];
+
+    // 2월 출시 대비 주 2회(화·금) 초기 스케줄 샘플 데이터
+    function createInitialSlots() {
+      return [
+        {
+          id: 'slot-feb1-tue',
+          weekLabel: '2월 1주차',
+          date: '2027-02-02',
+          weekday: '화요일',
+          type: 'FEED',
+          title: '2월 신제품 티저 & 자연광 무드 공개 (사진 4장)',
+          status: '기획',
+          checklist: { prep: true, shot: false, edit: false },
+          visualGuide:
+            '1컷: 밝은 자연광 대표 무드 컷 · 2컷: 원료/질감 클로즈업 · 3컷: 일상 공간 배치 컷 · 4컷: 제로웨이스트 종이 패키징 컷',
+          caption:
+            '2월의 문을 여는 첫 번째 이야기, 밝은 자연광 아래에서 완성한 새 시즌 라인업을 소개합니다.\n\n불필요한 요소를 덜어낸 제로웨이스트 패키지와 공방의 정성을 담은 포뮬러로 일상의 호흡을 차분하게 다듬어 보세요. 2월 출시 소식과 상세 스펙은 곧 순차적으로 공개됩니다.',
+          hashtags: '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향 #2월신제품 #자연광감성',
+        },
+        {
+          id: 'slot-feb1-fri',
+          weekLabel: '2월 1주차',
+          date: '2027-02-05',
+          weekday: '금요일',
+          type: 'REELS',
+          title: '15초 티저 릴스 · 빛과 향의 첫인상',
+          status: '기획',
+          checklist: { prep: false, shot: false, edit: false },
+          visualGuide:
+            '0~3초: 자연광이 스며드는 공간 전환 & 첫 컷 훅 · 3~11초: 텍스처·향 무드 컷 빠른 연결 · 11~15초: 패키지 완성 컷 & 2월 출시 자막 여운',
+          caption:
+            '단 15초로 만나는 2월 신제품의 첫 무드.\n저장해 두셨다가 2월 출시 소식 함께 지켜봐 주세요.',
+          hashtags: '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향 #릴스 #무드영상',
+        },
+        {
+          id: 'slot-feb2-tue',
+          weekLabel: '2월 2주차',
+          date: '2027-02-09',
+          weekday: '화요일',
+          type: 'FEED',
+          title: '핵심 성분 & 제형 디테일 가이드 (사진 4장)',
+          status: '기획',
+          checklist: { prep: false, shot: false, edit: false },
+          visualGuide:
+            '1컷: 메인 제품 정면 자연광 컷 · 2컷: 거품/제형/원료 초근접 컷 · 3컷: 세면대·홈케어 활용 컷 · 4컷: 친환경 포장 디테일 컷',
+          caption:
+            '매일 닿는 제품일수록 성분과 제형의 균형이 중요합니다.\n\n피부에 부담을 줄인 원료 배합과 공방의 수작업 과정을 4장의 사진에 담았습니다. 나만의 루틴에 맞춰 저장해 두고 활용 팁을 확인해 보세요.',
+          hashtags: '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향 #홈케어 #성분체크',
+        },
+        {
+          id: 'slot-feb2-fri',
+          weekLabel: '2월 2주차',
+          date: '2027-02-12',
+          weekday: '금요일',
+          type: 'REELS',
+          title: '15초 사용감 & 텍스처 릴스',
+          status: '기획',
+          checklist: { prep: false, shot: false, edit: false },
+          visualGuide:
+            '0~3초: 물방울/제형 터치 훅 · 3~11초: 거품·향 퍼짐·손끝 사용감 컷 · 11~15초: 깔끔한 마무리 컷 & 2월 출시 포인트',
+          caption:
+            '손끝에 닿는 순간 느껴지는 부드러움.\n주말 홈케어 루틴을 함께할 친구에게 공유해 보세요.',
+          hashtags: '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향 #텍스처 #홈스파',
+        },
+        {
+          id: 'slot-feb3-tue',
+          weekLabel: '2월 3주차',
+          date: '2027-02-16',
+          weekday: '화요일',
+          type: 'FEED',
+          title: '선물 & 공간 무드 큐레이션 (사진 4장)',
+          status: '기획',
+          checklist: { prep: false, shot: false, edit: false },
+          visualGuide:
+            '1컷: 선물용 구성 자연광 무드 컷 · 2컷: 디테일 클로즈업 · 3컷: 거실/욕실 공간 배치 컷 · 4컷: 제로웨이스트 포장 & 메시지 카드 컷',
+          caption:
+            '마음을 전할 일이 많아지는 2월, 정제된 향과 친환경 포장으로 기억에 남는 선물을 준비해 보세요.\n\n맞춤조향 상담 및 2월 출시 구성 안내도 본문에서 확인하실 수 있습니다.',
+          hashtags: '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향 #선물추천 #공간무드',
+        },
+        {
+          id: 'slot-feb3-fri',
+          weekLabel: '2월 3주차',
+          date: '2027-02-19',
+          weekday: '금요일',
+          type: 'REELS',
+          title: '15초 언박싱 & 공간 무드 전환 릴스',
+          status: '기획',
+          checklist: { prep: false, shot: false, edit: false },
+          visualGuide:
+            '0~3초: 친환경 패키지 오픈 훅 · 3~11초: 공간 배치 및 향 무드 전환 컷 · 11~15초: 브랜드 로고·2월 출시 여운',
+          caption:
+            '포장을 여는 순간부터 공간의 공기가 달라집니다.\n2월 출시 라인업의 무드를 15초로 담았어요.',
+          hashtags: '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향 #언박싱 #인테리어무드',
+        },
+      ];
+    }
+
+    // 앱 상태 객체
+    const appState = {
+      activeTab: 'schedule',
+      filterType: 'ALL',
+      filterStatus: 'ALL',
+      searchQuery: '',
+      slots: [],
+      checkpoints: [],
+      lastGenerated: null,
+    };
+
+    // 안전한 localStorage 로드/저장 헬퍼
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (err) {
+        console.warn('localStorage 읽기 오류:', err);
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        console.warn('localStorage 쓰기 오류:', err);
+      }
+    }
+
+    // 토스트 알림 표시
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !msgEl) return;
+
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 2400);
+    }
+
+    // 클립보드 복사 (iFrame 호환 execCommand 우선 + Clipboard API 보조)
+    function copyTextToClipboard(text, label = '내용') {
+      if (!text) return;
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        if (successful) {
+          showToast(`${label}이(가) 클립보드에 복사되었습니다.`);
+          return;
+        }
+      } catch (err) {
+        // execCommand 실패 시 아래 fallback 시도
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(`${label}이(가) 클립보드에 복사되었습니다.`))
+          .catch(() => showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.'));
+      } else {
+        showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+    }
+
+    // 날짜로부터 한글 요일 반환
+    function getKoreanWeekday(dateStr) {
+      if (!dateStr) return '화요일';
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return '화요일';
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      const days = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      return days[d.getDay()] || '화요일';
+    }
+
+    // HTML 이스케이프 헬퍼
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // 상태 뱃지 스타일 반환
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case '업로드 완료':
+          return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case '편집':
+          return 'bg-amber-100 text-amber-800 border-amber-200';
+        case '촬영':
+          return 'bg-sky-100 text-sky-800 border-sky-200';
+        case '기획':
+        default:
+          return 'bg-studio-sand text-studio-ink border-studio-line';
+      }
+    }
+
+    // 진행률 및 상단 요약 업데이트
+    function updateStats() {
+      const total = appState.slots.length;
+      const completed = appState.slots.filter((s) => s.status === '업로드 완료').length;
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      const headerProgressText = document.getElementById('headerProgressText');
+      const totalSlotsBadge = document.getElementById('totalSlotsBadge');
+      const completedSlotsCount = document.getElementById('completedSlotsCount');
+      const overallProgressBar = document.getElementById('overallProgressBar');
+
+      if (headerProgressText) {
+        headerProgressText.textContent = `${completed} / ${total} 완료 (${percent}%)`;
+      }
+      if (totalSlotsBadge) {
+        totalSlotsBadge.textContent = `${total}건`;
+      }
+      if (completedSlotsCount) {
+        completedSlotsCount.textContent = String(completed);
+      }
+      if (overallProgressBar) {
+        overallProgressBar.style.width = `${percent}%`;
+      }
+    }
+
+    // 필터링된 슬롯 목록 반환
+    function getFilteredSlots() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return appState.slots
+        .slice()
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+        .filter((slot) => {
+          if (appState.filterType !== 'ALL' && slot.type !== appState.filterType) {
+            return false;
+          }
+          if (appState.filterStatus !== 'ALL' && slot.status !== appState.filterStatus) {
+            return false;
+          }
+          if (q) {
+            const haystack = [
+              slot.weekLabel,
+              slot.date,
+              slot.weekday,
+              slot.title,
+              slot.visualGuide,
+              slot.caption,
+              slot.hashtags,
+            ]
+              .join(' ')
+              .toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+    }
+
+    // 주 2회 스케줄 렌더링 (주차별 그룹화)
+    function renderSchedule() {
+      updateStats();
+      const container = document.getElementById('scheduleContainer');
+      if (!container) return;
+
+      const filtered = getFilteredSlots();
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 border border-studio-line text-center space-y-3">
+            <p class="text-base font-semibold text-studio-ink">조건에 맞는 콘텐츠 슬롯이 없습니다.</p>
+            <p class="text-xs text-studio-muted">필터를 변경하거나 새 슬롯을 추가해 주 2회(화·금) 루틴을 채워보세요.</p>
+            <button
+              type="button"
+              id="emptyAddSlotBtn"
+              class="mt-2 px-4 py-2 rounded-xl bg-studio-sage text-white text-xs font-semibold cursor-pointer"
+            >
+              + 새 슬롯 추가하기
+            </button>
+          </div>
+        `;
+        const emptyBtn = document.getElementById('emptyAddSlotBtn');
+        if (emptyBtn) {
+          emptyBtn.addEventListener('click', () => openSlotModal());
+        }
+        return;
+      }
+
+      // 주차별로 그룹핑
+      const grouped = new Map();
+      filtered.forEach((slot) => {
+        const weekKey = slot.weekLabel || '기타 주차';
+        if (!grouped.has(weekKey)) {
+          grouped.set(weekKey, []);
+        }
+        grouped.get(weekKey).push(slot);
+      });
+
+      let html = '';
+      grouped.forEach((weekSlots, weekName) => {
+        const weekDoneCount = weekSlots.filter((s) => s.status === '업로드 완료').length;
+        html += `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold text-studio-ink">${escapeHtml(weekName)}</h2>
+                <span class="text-xs text-studio-muted">(${weekDoneCount}/${weekSlots.length} 완료)</span>
+              </div>
+              <span class="text-xs text-studio-muted hidden sm:inline">화요일 피드 · 금요일 릴스</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${weekSlots.map((slot) => renderSlotCard(slot)).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    // 개별 스케줄 카드 HTML 생성
+    function renderSlotCard(slot) {
+      const isFeed = slot.type === 'FEED';
+      const typeLabel = isFeed ? '화요일 · 피드 (사진 4장)' : '금요일 · 릴스 (15초 영상)';
+      const typeBadgeClass = isFeed
+        ? 'bg-studio-sageLight text-studio-sage'
+        : 'bg-studio-terracottaLight text-studio-terracotta';
+
+      const chk = slot.checklist || { prep: false, shot: false, edit: false };
+      const isDone = slot.status === '업로드 완료';
+
+      return `
+        <article class="bg-white rounded-2xl p-5 border border-studio-line shadow-card flex flex-col justify-between gap-4 transition hover:border-studio-sage/50">
+          <div class="space-y-3">
+            <!-- 상단 메타 정보 -->
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg ${typeBadgeClass}">${typeLabel}</span>
+                <span class="text-xs font-medium text-studio-muted">${escapeHtml(slot.date || '')} (${escapeHtml(slot.weekday || '')})</span>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStatusBadgeClass(slot.status)}">
+                ${escapeHtml(slot.status)}
+              </span>
+            </div>
+
+            <!-- 제목 -->
+            <h3 class="text-base font-bold text-studio-ink leading-snug ${isDone ? 'line-through text-studio-muted' : ''}">
+              ${escapeHtml(slot.title)}
+            </h3>
+
+            <!-- 4컷 / 15초 콘티 가이드 -->
+            ${
+              slot.visualGuide
+                ? `<div class="p-3 rounded-xl bg-studio-ivory border border-studio-line text-xs text-studio-ink leading-relaxed">
+                     <span class="font-semibold text-studio-sage block mb-0.5">${isFeed ? '사진 4장 구성 가이드' : '15초 릴스 타임라인'}</span>
+                     ${escapeHtml(slot.visualGuide)}
+                   </div>`
+                : ''
+            }
+
+            <!-- 본문 & 태그 미리보기 -->
+            ${
+              slot.caption
+                ? `<p class="text-xs text-studio-muted whitespace-pre-line line-clamp-3 leading-relaxed">${escapeHtml(slot.caption)}</p>`
+                : ''
+            }
+            ${
+              slot.hashtags
+                ? `<p class="text-xs font-medium text-studio-sage break-words">${escapeHtml(slot.hashtags)}</p>`
+                : ''
+            }
+
+            <!-- 단계별 제작 체크리스트 -->
+            <div class="pt-2 border-t border-studio-line flex flex-wrap items-center gap-3 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-studio-ink">
+                <input
+                  type="checkbox"
+                  data-slot-chk="${slot.id}"
+                  data-chk-key="prep"
+                  ${chk.prep ? 'checked' : ''}
+                  class="rounded border-studio-line text-studio-sage focus:ring-studio-sage cursor-pointer"
+                />
+                <span>원고·구성</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-studio-ink">
+                <input
+                  type="checkbox"
+                  data-slot-chk="${slot.id}"
+                  data-chk-key="shot"
+                  ${chk.shot ? 'checked' : ''}
+                  class="rounded border-studio-line text-studio-sage focus:ring-studio-sage cursor-pointer"
+                />
+                <span>촬영</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-studio-ink">
+                <input
+                  type="checkbox"
+                  data-slot-chk="${slot.id}"
+                  data-chk-key="edit"
+                  ${chk.edit ? 'checked' : ''}
+                  class="rounded border-studio-line text-studio-sage focus:ring-studio-sage cursor-pointer"
+                />
+                <span>편집</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 하단 상태 변경 & 액션 버튼 -->
+          <div class="pt-3 border-t border-studio-line flex items-center justify-between gap-2 flex-wrap">
+            <select
+              data-slot-status="${slot.id}"
+              aria-label="진행 상태 변경"
+              class="px-2.5 py-1.5 rounded-lg border border-studio-line bg-studio-ivory text-xs font-semibold text-studio-ink cursor-pointer"
+            >
+              <option value="기획" ${slot.status === '기획' ? 'selected' : ''}>기획</option>
+              <option value="촬영" ${slot.status === '촬영' ? 'selected' : ''}>촬영</option>
+              <option value="편집" ${slot.status === '편집' ? 'selected' : ''}>편집</option>
+              <option value="업로드 완료" ${slot.status === '업로드 완료' ? 'selected' : ''}>업로드 완료</option>
+            </select>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                data-copy-slot="${slot.id}"
+                class="px-2.5 py-1.5 rounded-lg bg-studio-sand hover:bg-[#E5DEC9] text-studio-ink text-xs font-medium transition cursor-pointer"
+              >
+                본문+태그 복사
+              </button>
+              <button
+                type="button"
+                data-edit-slot="${slot.id}"
+                class="px-2.5 py-1.5 rounded-lg border border-studio-line hover:bg-studio-ivory text-studio-ink text-xs font-medium transition cursor-pointer"
+              >
+                수정
+              </button>
+              <button
+                type="button"
+                data-delete-slot="${slot.id}"
+                class="px-2.5 py-1.5 rounded-lg border border-red-200 hover:bg-red-50 text-red-600 text-xs font-medium transition cursor-pointer"
+              >
+                삭제
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 피드 & 릴스 콘텐츠 자동 생성 로직
+    // =========================================================================
+    function generateContentPackage(input) {
+      const product = (input.productName || '2월 신제품').trim();
+      const ingredients = (input.ingredients || '자연 유래 원료와 섬세한 블렌딩').trim();
+      const target = (input.target || '일상 속 향과 휴식이 필요한 순간').trim();
+      const launchPoint = (input.launchPoint || '2월 신제품 출시 & 친환경 패키징').trim();
+      const tone = input.tone || 'bright-zerowaste';
+
+      // 톤앤매너별 연출 문구 프리셋
+      const toneMap = {
+        'bright-zerowaste': {
+          toneLabel: '밝은 화이트·자연광 감성 + 제로웨이스트 무드',
+          lightDesc: '창가에서 들어오는 밝고 정갈한 자연광과 화이트·아이보리 배경',
+          moodAdj: '맑고 투명한',
+        },
+        'warm-atelier': {
+          toneLabel: '따뜻한 원목·공방 수작업 무드 + 차분한 스토리',
+          lightDesc: '은은한 측면 자연광과 원목 테이블·공방 오브제 조화',
+          moodAdj: '온기 있고 차분한',
+        },
+        'fresh-botanical': {
+          toneLabel: '맑고 청량한 보태니컬 무드 + 산뜻한 데일리 루틴',
+          lightDesc: '깨끗한 아침 햇살과 식물 잎·스튜디오 오브제 포인트',
+          moodAdj: '산뜻하고 싱그러운',
+        },
+      };
+      const selectedTone = toneMap[tone] || toneMap['bright-zerowaste'];
+
+      // 피드 사진 4장 구성 가이드
+      const feedShots = [
+        {
+          cut: '1번 컷 (대표 / 무드)',
+          guide: `${selectedTone.lightDesc} 아래 '${product}'를 주인공으로 배치한 메인 컷. 여백을 살려 첫눈에 ${selectedTone.moodAdj} 인상을 남깁니다.`,
+        },
+        {
+          cut: '2번 컷 (클로즈업 / 질감)',
+          guide: `${ingredients}의 결·거품·표면 텍스처가 선명하게 보이도록 근접 촬영합니다. 손끝 감각이 전해지는 디테일을 강조하세요.`,
+        },
+        {
+          cut: '3번 컷 (사용 / 공간 무드)',
+          guide: `${target} 상황에 맞춰 실제 사용하는 장면이나 선반·세면대·테이블 위 공간 연출 컷으로 생활 속 활용도를 보여줍니다.`,
+        },
+        {
+          cut: '4번 컷 (제로웨이스트 / 패키징)',
+          guide: `종이·친환경 포장 디테일과 '${launchPoint}' 핵심 메시지가 담긴 컷. 지속가능한 2월 출시 가치를 직관적으로 전합니다.`,
+        },
+      ];
+
+      // 피드 본문 초안 (도입 한 줄 후킹 → 제품 특징 및 2월 출시 스토리 → 활용 팁/문의 안내)
+      const feedCaption = [
+        `${product}, ${selectedTone.moodAdj} 시선으로 담아낸 2월의 기록.`,
+        '',
+        `${ingredients}을 바탕으로 공방에서 정성껏 준비했습니다. ${launchPoint}와 함께 불필요한 요소를 줄인 제로웨이스트 구성으로 일상에 자연스럽게 스며들도록 만들었습니다.`,
+        '',
+        `• 추천 활용: ${target}`,
+        `• 피드 4컷 순서: 대표 무드 → 질감 클로즈업 → 공간 활용 → 친환경 패키징`,
+        `• 출시 및 맞춤 문의: 2월 신제품 일정과 상세 구성은 프로필 링크 및 DM으로 안내해 드립니다. (저장해 두고 언제든 꺼내보세요!)`,
+      ].join('\n');
+
+      // 15초 릴스 타임라인 (0~3초 훅, 3~11초 핵심 과정/감성 컷, 11~15초 마무리/출시 여운)
+      const reelsTimeline = [
+        {
+          time: '0~3초 · 시선 고정 훅',
+          scene: `${selectedTone.lightDesc} 속에서 '${product}'의 첫 장면이 등장하며 시선을 붙잡습니다. 짧은 자막 훅으로 멈춤을 유도하세요.`,
+        },
+        {
+          time: '3~11초 · 핵심 과정 & 감성 컷',
+          scene: `${ingredients}의 질감과 ${target} 무드 컷을 1.5~2초 내외의 경쾌한 리듬으로 연결해 향과 사용감을 상상하게 만듭니다.`,
+        },
+        {
+          time: '11~15초 · 마무리 & 2월 출시 여운',
+          scene: `제로웨이스트 패키징이 담긴 완성 컷으로 마무리하며 '${launchPoint}' 텍스트와 함께 여운을 남깁니다.`,
+        },
+      ];
+
+      // 릴스 짧은 캡션
+      const reelsCaption = [
+        `${product} · 15초로 만나는 2월 신제품 무드.`,
+        `${ingredients} · ${launchPoint}`,
+        `저장 & 공유로 2월 출시 소식을 함께 챙겨보세요!`,
+      ].join('\n');
+
+      // 해시태그 조합 (브랜드 + 지역 + 핵심 가치 + 입력 키워드)
+      const extraKeywords = (input.keywords || '')
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean)
+        .map((k) => (k.startsWith('#') ? k : `#${k.replace(/\s+/g, '')}`));
+
+      // 제품명에서도 주요 키워드 추출
+      const productTag = `#${product
+        .replace(/[^가-힣a-zA-Z0-9]/g, '')
+        .slice(0, 12)}`;
+
+      const mergedTags = Array.from(
+        new Set([
+          ...BASE_BRAND_TAGS,
+          ...CORE_VALUE_TAGS,
+          '#2월신제품',
+          ...(productTag.length > 1 ? [productTag] : []),
+          ...extraKeywords,
+        ])
+      );
+
+      const feedHashtags = mergedTags.join(' ');
+      const reelsHashtags = mergedTags.slice(0, 9).join(' ');
+
+      return {
+        productName: product,
+        toneLabel: selectedTone.toneLabel,
+        feedShots,
+        feedCaption,
+        feedHashtags,
+        reelsTimeline,
+        reelsCaption,
+        reelsHashtags,
+      };
+    }
+
+    // 생성된 초안 렌더링
+    function renderGeneratedOutput(pkg) {
+      const outputEl = document.getElementById('generatorOutput');
+      if (!outputEl || !pkg) return;
+
+      appState.lastGenerated = pkg;
+
+      outputEl.innerHTML = `
+        <!-- 1. 피드 (사진 4장 + 본문 + 태그) 카드 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-studio-line shadow-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-studio-line pb-3">
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-studio-sageLight text-studio-sage">
+                화요일 업로드용 · 피드
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink mt-1">
+                ${escapeHtml(pkg.productName)} — 사진 4장 구성 & 원고
+              </h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="copyFeedPackBtn"
+                class="px-3 py-1.5 rounded-xl bg-studio-sand hover:bg-[#E4DCCB] text-studio-ink text-xs font-semibold cursor-pointer"
+              >
+                피드 본문+태그 복사
+              </button>
+              <button
+                type="button"
+                id="saveFeedToScheduleBtn"
+                class="px-3 py-1.5 rounded-xl bg-studio-sage hover:bg-[#3C584C] text-white text-xs font-semibold cursor-pointer"
+              >
+                + 스케줄에 저장
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${pkg.feedShots
+              .map(
+                (s) => `
+                <div class="p-3.5 rounded-xl bg-studio-ivory border border-studio-line">
+                  <p class="text-xs font-bold text-studio-sage">${escapeHtml(s.cut)}</p>
+                  <p class="text-xs text-studio-ink mt-1 leading-relaxed">${escapeHtml(s.guide)}</p>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-studio-ink">피드 본문 초안</span>
+              <button
+                type="button"
+                id="copyFeedCaptionOnlyBtn"
+                class="text-xs text-studio-sage hover:underline font-medium cursor-pointer"
+              >
+                본문만 복사
+              </button>
+            </div>
+            <pre class="p-3.5 rounded-xl bg-studio-ivory border border-studio-line text-xs text-studio-ink whitespace-pre-wrap font-sans leading-relaxed">${escapeHtml(pkg.feedCaption)}</pre>
+          </div>
+
+          <div class="p-3 rounded-xl bg-studio-sageLight/60 border border-studio-sage/20 flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-studio-sage break-words">${escapeHtml(pkg.feedHashtags)}</p>
+            <button
+              type="button"
+              id="copyFeedTagsOnlyBtn"
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-white text-studio-sage text-xs font-semibold border border-studio-sage/20 cursor-pointer"
+            >
+              태그 복사
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 릴스 (15초 영상 + 짧은 캡션 + 태그) 카드 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-studio-line shadow-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-studio-line pb-3">
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-studio-terracottaLight text-studio-terracotta">
+                금요일 업로드용 · 15초 릴스
+              </span>
+              <h3 class="text-base sm:text-lg font-bold text-studio-ink mt-1">
+                ${escapeHtml(pkg.productName)} — 15초 콘티 & 캡션
+              </h3>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="copyReelsPackBtn"
+                class="px-3 py-1.5 rounded-xl bg-studio-sand hover:bg-[#E4DCCB] text-studio-ink text-xs font-semibold cursor-pointer"
+              >
+                릴스 본문+태그 복사
+              </button>
+              <button
+                type="button"
+                id="saveReelsToScheduleBtn"
+                class="px-3 py-1.5 rounded-xl bg-studio-terracotta hover:bg-[#9C5936] text-white text-xs font-semibold cursor-pointer"
+              >
+                + 릴스 슬롯 저장
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${pkg.reelsTimeline
+              .map(
+                (t) => `
+                <div class="p-3.5 rounded-xl bg-studio-ivory border border-studio-line">
+                  <p class="text-xs font-bold text-studio-terracotta">${escapeHtml(t.time)}</p>
+                  <p class="text-xs text-studio-ink mt-1 leading-relaxed">${escapeHtml(t.scene)}</p>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-xs font-semibold text-studio-ink block">릴스 짧은 캡션 초안</span>
+            <pre class="p-3.5 rounded-xl bg-studio-ivory border border-studio-line text-xs text-studio-ink whitespace-pre-wrap font-sans leading-relaxed">${escapeHtml(pkg.reelsCaption)}</pre>
+          </div>
+
+          <div class="p-3 rounded-xl bg-studio-terracottaLight/70 border border-studio-terracotta/20 flex items-center justify-between gap-2">
+            <p class="text-xs font-medium text-studio-terracotta break-words">${escapeHtml(pkg.reelsHashtags)}</p>
+            <button
+              type="button"
+              id="copyReelsTagsOnlyBtn"
+              class="shrink-0 px-2.5 py-1 rounded-lg bg-white text-studio-terracotta text-xs font-semibold border border-studio-terracotta/20 cursor-pointer"
+            >
+              태그 복사
+            </button>
+          </div>
+        </div>
+      `;
+
+      // 생성 결과 버튼 이벤트 연결
+      document.getElementById('copyFeedCaptionOnlyBtn')?.addEventListener('click', () => {
+        copyTextToClipboard(pkg.feedCaption, '피드 본문');
+      });
+      document.getElementById('copyFeedTagsOnlyBtn')?.addEventListener('click', () => {
+        copyTextToClipboard(pkg.feedHashtags, '피드 해시태그');
+      });
+      document.getElementById('copyFeedPackBtn')?.addEventListener('click', () => {
+        copyTextToClipboard(`${pkg.feedCaption}\n\n${pkg.feedHashtags}`, '피드 본문과 해시태그');
+      });
+      document.getElementById('copyReelsPackBtn')?.addEventListener('click', () => {
+        copyTextToClipboard(`${pkg.reelsCaption}\n\n${pkg.reelsHashtags}`, '릴스 본문과 해시태그');
+      });
+      document.getElementById('copyReelsTagsOnlyBtn')?.addEventListener('click', () => {
+        copyTextToClipboard(pkg.reelsHashtags, '릴스 해시태그');
+      });
+
+      // 스케줄 슬롯으로 바로 저장 (모달 프리필)
+      document.getElementById('saveFeedToScheduleBtn')?.addEventListener('click', () => {
+        const guideSummary = pkg.feedShots.map((s) => `${s.cut}: ${s.guide}`).join(' / ');
+        openSlotModal({
+          type: 'FEED',
+          title: `${pkg.productName} (사진 4장 피드)`,
+          visualGuide: guideSummary,
+          caption: pkg.feedCaption,
+          hashtags: pkg.feedHashtags,
+        });
+      });
+
+      document.getElementById('saveReelsToScheduleBtn')?.addEventListener('click', () => {
+        const timelineSummary = pkg.reelsTimeline.map((t) => `${t.time} - ${t.scene}`).join(' / ');
+        openSlotModal({
+          type: 'REELS',
+          title: `${pkg.productName} (15초 릴스)`,
+          visualGuide: timelineSummary,
+          caption: pkg.reelsCaption,
+          hashtags: pkg.reelsHashtags,
+        });
+      });
+    }
+
+    // =========================================================================
+    // 2월 출시 체크포인트 렌더링
+    // =========================================================================
+    function renderCheckpoints() {
+      const listEl = document.getElementById('checkpointList');
+      const counterEl = document.getElementById('checkpointCounter');
+      if (!listEl) return;
+
+      const doneCount = appState.checkpoints.filter((c) => c.done).length;
+      if (counterEl) {
+        counterEl.textContent = `${doneCount} / ${appState.checkpoints.length} 완료`;
+      }
+
+      listEl.innerHTML = appState.checkpoints
+        .map(
+          (cp) => `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl bg-studio-ivory border border-studio-line hover:bg-studio-sand/50 transition cursor-pointer">
+            <input
+              type="checkbox"
+              data-checkpoint-id="${cp.id}"
+              ${cp.done ? 'checked' : ''}
+              class="mt-1 rounded border-studio-line text-studio-sage focus:ring-studio-sage cursor-pointer"
+            />
+            <div>
+              <p class="text-sm font-semibold text-studio-ink ${cp.done ? 'line-through text-studio-muted' : ''}">
+                ${escapeHtml(cp.title)}
+              </p>
+              <p class="text-xs text-studio-muted mt-0.5 leading-relaxed">${escapeHtml(cp.desc)}</p>
+            </div>
+          </label>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 모달 제어 (추가 / 수정)
+    // =========================================================================
+    function openSlotModal(prefill = null) {
+      const modal = document.getElementById('slotModal');
+      const modalTitle = document.getElementById('slotModalTitle');
+      if (!modal || !modalTitle) return;
+
+      const isEdit = Boolean(prefill && prefill.id);
+      modalTitle.textContent = isEdit ? '콘텐츠 슬롯 수정' : '새 콘텐츠 슬롯 추가';
+
+      document.getElementById('slotIdInput').value = isEdit ? prefill.id : '';
+      document.getElementById('slotWeekInput').value = (prefill && prefill.weekLabel) || '2월 4주차';
+      document.getElementById('slotDateInput').value = (prefill && prefill.date) || '2027-02-23';
+      document.getElementById('slotTypeInput').value = (prefill && prefill.type) || 'FEED';
+      document.getElementById('slotTitleInput').value = (prefill && prefill.title) || '';
+      document.getElementById('slotStatusInput').value = (prefill && prefill.status) || '기획';
+      document.getElementById('slotVisualGuideInput').value = (prefill && prefill.visualGuide) || '';
+      document.getElementById('slotCaptionInput').value = (prefill && prefill.caption) || '';
+      document.getElementById('slotHashtagsInput').value =
+        (prefill && prefill.hashtags) || '#AMORYXSTUDIO #포천공방 #제로웨이스트 #수제비누 #맞춤조향';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSlotModal() {
+      const modal = document.getElementById('slotModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 탭 전환 로직
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-tab') === tabName;
+        if (isActive) {
+          btn.className =
+            'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-studio-ink text-white shadow-sm';
+        } else {
+          btn.className =
+            'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-white text-studio-ink border border-studio-line hover:bg-studio-sand';
+        }
+      });
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+
+      const targetPanel = document.getElementById(`tab-${tabName}`);
+      if (targetPanel) {
+        targetPanel.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 이벤트 리스너 초기화
+    // =========================================================================
+    function bindEvents() {
+      // 탭 버튼 클릭
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-tab');
+          if (tab) switchTab(tab);
+        });
+      });
+
+      // 포맷 필터 버튼
+      document.querySelectorAll('.filter-type-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.filterType = btn.getAttribute('data-filter-type') || 'ALL';
+          document.querySelectorAll('.filter-type-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'filter-type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-sage text-white cursor-pointer'
+              : 'filter-type-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer';
+          });
+          renderSchedule();
+        });
+      });
+
+      // 상태 필터 버튼
+      document.querySelectorAll('.filter-status-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.filterStatus = btn.getAttribute('data-filter-status') || 'ALL';
+          document.querySelectorAll('.filter-status-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'filter-status-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-studio-ink text-white cursor-pointer'
+              : 'filter-status-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-studio-ivory text-studio-ink border border-studio-line hover:bg-studio-sand cursor-pointer';
+          });
+          renderSchedule();
+        });
+      });
+
+      // 검색 입력
+      document.getElementById('scheduleSearchInput')?.addEventListener('input', (e) => {
+        appState.searchQuery = e.target.value || '';
+        renderSchedule();
+      });
+
+      // 스케줄 컨테이너 이벤트 위임 (체크박스, 상태 변경, 복사, 수정, 삭제)
+      const scheduleContainer = document.getElementById('scheduleContainer');
+      scheduleContainer?.addEventListener('change', (e) => {
+        const target = e.target;
+
+        // 단계별 체크박스 토글
+        if (target.matches('input[type="checkbox"][data-slot-chk]')) {
+          const slotId = target.getAttribute('data-slot-chk');
+          const chkKey = target.getAttribute('data-chk-key');
+          const slot = appState.slots.find((s) => s.id === slotId);
+          if (slot && chkKey) {
+            slot.checklist = slot.checklist || { prep: false, shot: false, edit: false };
+            slot.checklist[chkKey] = target.checked;
+            saveToStorage(STORAGE_KEY_SLOTS, appState.slots);
+          }
+          return;
+        }
+
+        // 진행 상태 드롭다운 변경
+        if (target.matches('select[data-slot-status]')) {
+          const slotId = target.getAttribute('data-slot-status');
+          const slot = appState.slots.find((s) => s.id === slotId);
+          if (slot) {
+            slot.status = target.value;
+            saveToStorage(STORAGE_KEY_SLOTS, appState.slots);
+            renderSchedule();
+            showToast(`상태가 '${slot.status}'(으)로 변경되었습니다.`);
+          }
+        }
+      });
+
+      scheduleContainer?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        const copyId = btn.getAttribute('data-copy-slot');
+        if (copyId) {
+          const slot = appState.slots.find((s) => s.id === copyId);
+          if (slot) {
+            const combined = `${slot.caption || ''}\n\n${slot.hashtags || ''}`.trim();
+            copyTextToClipboard(combined, '슬롯 본문과 해시태그');
+          }
+          return;
+        }
+
+        const editId = btn.getAttribute('data-edit-slot');
+        if (editId) {
+          const slot = appState.slots.find((s) => s.id === editId);
+          if (slot) {
+            openSlotModal(slot);
+          }
+          return;
+        }
+
+        const deleteId = btn.getAttribute('data-delete-slot');
+        if (deleteId) {
+          appState.slots = appState.slots.filter((s) => s.id !== deleteId);
+          saveToStorage(STORAGE_KEY_SLOTS, appState.slots);
+          renderSchedule();
+          showToast('콘텐츠 슬롯이 삭제되었습니다.');
+        }
+      });
+
+      // 모달 열기/닫기/저장
+      document.getElementById('openAddSlotBtn')?.addEventListener('click', () => openSlotModal());
+      document.getElementById('closeSlotModalBtn')?.addEventListener('click', closeSlotModal);
+      document.getElementById('cancelSlotModalBtn')?.addEventListener('click', closeSlotModal);
+      document.getElementById('slotModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'slotModal') closeSlotModal();
+      });
+
+      document.getElementById('slotForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idVal = document.getElementById('slotIdInput').value.trim();
+        const weekLabel = document.getElementById('slotWeekInput').value.trim() || '2월 주차';
+        const date = document.getElementById('slotDateInput').value || '2027-02-02';
+        const type = document.getElementById('slotTypeInput').value || 'FEED';
+        const title = document.getElementById('slotTitleInput').value.trim();
+        const status = document.getElementById('slotStatusInput').value || '기획';
+        const visualGuide = document.getElementById('slotVisualGuideInput').value.trim();
+        const caption = document.getElementById('slotCaptionInput').value.trim();
+        const hashtags = document.getElementById('slotHashtagsInput').value.trim();
+
+        if (!title) return;
+
+        const weekday = getKoreanWeekday(date);
+
+        if (idVal) {
+          const existing = appState.slots.find((s) => s.id === idVal);
+          if (existing) {
+            existing.weekLabel = weekLabel;
+            existing.date = date;
+            existing.weekday = weekday;
+            existing.type = type;
+            existing.title = title;
+            existing.status = status;
+            existing.visualGuide = visualGuide;
+            existing.caption = caption;
+            existing.hashtags = hashtags;
+          }
+          showToast('콘텐츠 슬롯이 수정되었습니다.');
+        } else {
+          appState.slots.push({
+            id: `slot-${Date.now()}`,
+            weekLabel,
+            date,
+            weekday,
+            type,
+            title,
+            status,
+            checklist: { prep: false, shot: false, edit: false },
+            visualGuide,
+            caption,
+            hashtags,
+          });
+          showToast('새 콘텐츠 슬롯이 추가되었습니다.');
+        }
+
+        saveToStorage(STORAGE_KEY_SLOTS, appState.slots);
+        closeSlotModal();
+        renderSchedule();
+      });
+
+      // 자동 생성기 폼 제출
+      document.getElementById('generatorForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pkg = generateContentPackage({
+          productName: document.getElementById('genProductName').value,
+          ingredients: document.getElementById('genIngredients').value,
+          target: document.getElementById('genTarget').value,
+          keywords: document.getElementById('genKeywords').value,
+          launchPoint: document.getElementById('genLaunchPoint').value,
+          tone: document.getElementById('genTone').value,
+        });
+        renderGeneratedOutput(pkg);
+        showToast('피드(4컷)와 릴스(15초) 초안이 생성되었습니다.');
+      });
+
+      // 2월 체크포인트 토글 이벤트 위임
+      document.getElementById('checkpointList')?.addEventListener('change', (e) => {
+        const input = e.target;
+        if (!input.matches('input[type="checkbox"][data-checkpoint-id]')) return;
+        const cpId = input.getAttribute('data-checkpoint-id');
+        const cp = appState.checkpoints.find((item) => item.id === cpId);
+        if (cp) {
+          cp.done = input.checked;
+          saveToStorage(STORAGE_KEY_CHECKPOINTS, appState.checkpoints);
+          renderCheckpoints();
+        }
+      });
+
+      // 초기 데이터 리셋 버튼
+      document.getElementById('resetDemoDataBtn')?.addEventListener('click', () => {
+        appState.slots = createInitialSlots();
+        appState.checkpoints = DEFAULT_CHECKPOINTS.map((c) => ({ ...c }));
+        saveToStorage(STORAGE_KEY_SLOTS, appState.slots);
+        saveToStorage(STORAGE_KEY_CHECKPOINTS, appState.checkpoints);
+        renderSchedule();
+        renderCheckpoints();
+        showToast('초기 샘플 스케줄로 복원되었습니다.');
+      });
+    }
+
+    // =========================================================================
+    // 앱 초기화 실행
+    // =========================================================================
+    function initApp() {
+      appState.slots = loadFromStorage(STORAGE_KEY_SLOTS, null) || createInitialSlots();
+      appState.checkpoints =
+        loadFromStorage(STORAGE_KEY_CHECKPOINTS, null) ||
+        DEFAULT_CHECKPOINTS.map((c) => ({ ...c }));
+
+      bindEvents();
+      renderSchedule();
+      renderCheckpoints();
+
+      // 생성기 탭 기본 초안 1회 생성해 두기
+      const initialPkg = generateContentPackage({
+        productName: document.getElementById('genProductName')?.value || '',
+        ingredients: document.getElementById('genIngredients')?.value || '',
+        target: document.getElementById('genTarget')?.value || '',
+        keywords: document.getElementById('genKeywords')?.value || '',
+        launchPoint: document.getElementById('genLaunchPoint')?.value || '',
+        tone: document.getElementById('genTone')?.value || 'bright-zerowaste',
+      });
+      renderGeneratedOutput(initialPkg);
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
